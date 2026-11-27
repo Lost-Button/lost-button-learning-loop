@@ -1,0 +1,3 @@
+- [ ] Build LOST BUTTON landing page and shared navigation with product-specific visual tokens.
+- [ ] Add linked student, classroom, AI assistant, professor analytics, and insights screens using realistic local sample data.
+- [ ] Verify routes, interaction flows, responsive rendering, and preview diagnostics; commit the finished work.
