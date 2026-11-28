@@ -1,23 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { LandingPage } from "@/components/lost-button/landing";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "LOST BUTTON — Don't let confusion go unheard" },
+      { name: "description", content: "Anonymous classroom feedback that turns confusion into clearer learning." },
+      { property: "og:title", content: "LOST BUTTON — Don't let confusion go unheard" },
+      { property: "og:description", content: "Anonymous classroom feedback that turns confusion into clearer learning." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: LandingPage,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
