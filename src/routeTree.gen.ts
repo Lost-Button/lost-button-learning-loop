@@ -11,10 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ClassroomRouteImport } from './routes/classroom'
 import { Route as InsightsRouteImport } from './routes/insights'
+import { Route as JoinRouteImport } from './routes/join'
 import { Route as ProfessorRouteImport } from './routes/professor'
 import { Route as StudentRouteImport } from './routes/student'
+import { Route as SupabaseTestRouteImport } from './routes/supabase-test'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -24,6 +27,11 @@ const IndexRoute = IndexRouteImport.update({
 const AssistantRoute = AssistantRouteImport.update({
   id: '/assistant',
   path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ClassroomRoute = ClassroomRouteImport.update({
@@ -36,6 +44,11 @@ const InsightsRoute = InsightsRouteImport.update({
   path: '/insights',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JoinRoute = JoinRouteImport.update({
+  id: '/join',
+  path: '/join',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProfessorRoute = ProfessorRouteImport.update({
   id: '/professor',
   path: '/professor',
@@ -46,56 +59,92 @@ const StudentRoute = StudentRouteImport.update({
   path: '/student',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SupabaseTestRoute = SupabaseTestRouteImport.update({
+  id: '/supabase-test',
+  path: '/supabase-test',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/assistant': typeof AssistantRoute
+  '/auth': typeof AuthRoute
   '/classroom': typeof ClassroomRoute
   '/insights': typeof InsightsRoute
+  '/join': typeof JoinRoute
   '/professor': typeof ProfessorRoute
   '/student': typeof StudentRoute
+  '/supabase-test': typeof SupabaseTestRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/assistant': typeof AssistantRoute
+  '/auth': typeof AuthRoute
   '/classroom': typeof ClassroomRoute
   '/insights': typeof InsightsRoute
+  '/join': typeof JoinRoute
   '/professor': typeof ProfessorRoute
   '/student': typeof StudentRoute
+  '/supabase-test': typeof SupabaseTestRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/assistant': typeof AssistantRoute
+  '/auth': typeof AuthRoute
   '/classroom': typeof ClassroomRoute
   '/insights': typeof InsightsRoute
+  '/join': typeof JoinRoute
   '/professor': typeof ProfessorRoute
   '/student': typeof StudentRoute
+  '/supabase-test': typeof SupabaseTestRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/assistant' | '/classroom' | '/insights' | '/professor' | '/student'
+    | '/'
+    | '/assistant'
+    | '/auth'
+    | '/classroom'
+    | '/insights'
+    | '/join'
+    | '/professor'
+    | '/student'
+    | '/supabase-test'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/assistant' | '/classroom' | '/insights' | '/professor' | '/student'
+    | '/'
+    | '/assistant'
+    | '/auth'
+    | '/classroom'
+    | '/insights'
+    | '/join'
+    | '/professor'
+    | '/student'
+    | '/supabase-test'
   id:
     | '__root__'
     | '/'
     | '/assistant'
+    | '/auth'
     | '/classroom'
     | '/insights'
+    | '/join'
     | '/professor'
     | '/student'
+    | '/supabase-test'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AssistantRoute: typeof AssistantRoute
+  AuthRoute: typeof AuthRoute
   ClassroomRoute: typeof ClassroomRoute
   InsightsRoute: typeof InsightsRoute
+  JoinRoute: typeof JoinRoute
   ProfessorRoute: typeof ProfessorRoute
   StudentRoute: typeof StudentRoute
+  SupabaseTestRoute: typeof SupabaseTestRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -114,6 +163,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AssistantRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/classroom': {
       id: '/classroom'
       path: '/classroom'
@@ -126,6 +182,13 @@ declare module '@tanstack/react-router' {
       path: '/insights'
       fullPath: '/insights'
       preLoaderRoute: typeof InsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/join': {
+      id: '/join'
+      path: '/join'
+      fullPath: '/join'
+      preLoaderRoute: typeof JoinRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/professor': {
@@ -142,16 +205,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/supabase-test': {
+      id: '/supabase-test'
+      path: '/supabase-test'
+      fullPath: '/supabase-test'
+      preLoaderRoute: typeof SupabaseTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AssistantRoute: AssistantRoute,
+  AuthRoute: AuthRoute,
   ClassroomRoute: ClassroomRoute,
   InsightsRoute: InsightsRoute,
+  JoinRoute: JoinRoute,
   ProfessorRoute: ProfessorRoute,
   StudentRoute: StudentRoute,
+  SupabaseTestRoute: SupabaseTestRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
