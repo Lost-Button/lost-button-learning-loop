@@ -46,25 +46,17 @@ function NavItem({
   label: string;
   icon: (typeof navigation)[number]["icon"];
 }) {
+  const baseClassName = "group flex min-h-11 items-center gap-3 rounded-md px-3 text-sm font-medium transition-colors";
+
   return (
     <Link
       to={to}
       activeOptions={{ exact: true }}
-      className={({ isActive }) =>
-        `group flex min-h-11 items-center gap-3 rounded-md px-3 text-sm font-medium transition-colors ${
-          isActive
-            ? "bg-primary/15 text-foreground ring-1 ring-primary/25"
-            : "text-muted-foreground hover:bg-secondary/75 hover:text-foreground"
-        }`
-      }
+      activeProps={{ className: `${baseClassName} bg-primary/15 text-foreground ring-1 ring-primary/25` }}
+      inactiveProps={{ className: `${baseClassName} text-muted-foreground hover:bg-secondary/75 hover:text-foreground` }}
     >
-      {({ isActive }) => (
-        <>
-          <Icon className={`size-[17px] shrink-0 ${isActive ? "text-lime" : "text-muted-foreground group-hover:text-foreground"}`} />
-          <span className="min-w-0 flex-1 truncate">{label}</span>
-          {isActive && <span className="size-1.5 shrink-0 rounded-full bg-lime" />}
-        </>
-      )}
+      <Icon className="size-[17px] shrink-0 text-muted-foreground group-hover:text-foreground" />
+      <span className="min-w-0 flex-1 truncate">{label}</span>
     </Link>
   );
 }
@@ -117,7 +109,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                 key={to}
                 to={to}
                 activeOptions={{ exact: true }}
-                className={({ isActive }) => `shrink-0 rounded-md px-3 py-2 text-xs font-semibold transition-colors ${isActive ? "bg-primary/20 text-foreground" : "text-muted-foreground hover:bg-secondary hover:text-foreground"}`}
+                activeProps={{ className: "shrink-0 rounded-md bg-primary/20 px-3 py-2 text-xs font-semibold text-foreground transition-colors" }}
+                inactiveProps={{ className: "shrink-0 rounded-md px-3 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground" }}
               >
                 {label}
               </Link>

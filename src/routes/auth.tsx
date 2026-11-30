@@ -4,6 +4,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import { supabase } from "../integrations/supabase/client";
 
 export const Route = createFileRoute("/auth")({
+  head: () => ({
+    meta: [
+      { title: "Sign in or create an account | LOST BUTTON" },
+      { name: "description", content: "Sign in to your LOST BUTTON learning account or create a new one." },
+      { property: "og:title", content: "Sign in or create an account | LOST BUTTON" },
+      { property: "og:description", content: "Access your LOST BUTTON learning account." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: AuthPage,
 });
 
